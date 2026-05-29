@@ -15,6 +15,10 @@ import com.example.wealthsense.presentation.screens.auth.LoginScreen
 import com.example.wealthsense.presentation.screens.auth.RegisterScreen
 import com.example.wealthsense.presentation.screens.auth.ForgotPasswordScreen
 import com.example.wealthsense.presentation.screens.dashboard.DashboardScreen
+import com.example.wealthsense.presentation.screens.transactions.TransactionsScreen
+import com.example.wealthsense.presentation.screens.analytics.AnalyticsScreen
+import com.example.wealthsense.presentation.screens.profile.ProfileScreen
+import com.example.wealthsense.presentation.screens.onboarding.OnboardingScreen
 
 @Composable
 fun RootNavGraph(
@@ -29,9 +33,19 @@ fun RootNavGraph(
     ){
         // ── AUTH STACK ───────────────────────────────
         navigation(
-            startDestination = AuthRoutes.Login.route,
+            startDestination = AuthRoutes.OnBoarding.route,
             route = "auth_graph"
         ) {
+            composable(AuthRoutes.OnBoarding.route) {
+                OnboardingScreen(
+                    onFinish = {
+                        navController.navigate(AuthRoutes.Login.route) {
+                            popUpTo(AuthRoutes.OnBoarding.route) { inclusive = true }
+                        }
+                    }
+                )
+            }
+
             composable (AuthRoutes.Login.route) {
                 LoginScreen(
                     onNavigateToRegister = {
@@ -60,7 +74,16 @@ fun RootNavGraph(
             route = "app_graph"
         ) {
             composable(AppRoutes.Dashboard.route) {
-                DashboardScreen()
+                DashboardScreen(navController)
+            }
+            composable(AppRoutes.Transactions.route) {
+                TransactionsScreen(navController)
+            }
+            composable(AppRoutes.Analytics.route) {
+                AnalyticsScreen(navController)
+            }
+            composable(AppRoutes.Profile.route) {
+                ProfileScreen(navController)
             }
         }
 
