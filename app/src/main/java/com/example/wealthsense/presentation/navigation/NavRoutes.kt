@@ -12,4 +12,7 @@ sealed class AppRoutes(val route: String) {
     object Transactions : AppRoutes("transactions")
     object Analytics : AppRoutes("analytics")
     object Profile : AppRoutes("profile")
+    object Settings : AppRoutes("settings")
+    object SoundSettings : AppRoutes("sound_settings")
+    object NotificationSettings : AppRoutes("notification_settings")
 }

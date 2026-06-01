@@ -18,24 +18,32 @@ import com.example.wealthsense.presentation.screens.dashboard.DashboardScreen
 import com.example.wealthsense.presentation.screens.transactions.TransactionsScreen
 import com.example.wealthsense.presentation.screens.analytics.AnalyticsScreen
 import com.example.wealthsense.presentation.screens.profile.ProfileScreen
+import com.example.wealthsense.presentation.screens.settings.SettingsScreen
+import com.example.wealthsense.presentation.screens.settings.SoundSettingsScreen
+import com.example.wealthsense.presentation.screens.settings.NotificationSettingsScreen
 import com.example.wealthsense.presentation.screens.onboarding.OnboardingScreen
+
+import com.example.wealthsense.presentation.screens.settings.SettingsViewModel
 
 @Composable
 fun RootNavGraph(
     authViewModel: AuthViewModel = hiltViewModel(),
+    settingsViewModel: SettingsViewModel = hiltViewModel()
 ){
     val navController = rememberNavController()
     val authState by authViewModel.authState.collectAsStateWithLifecycle()
 
     NavHost(
         navController= navController,
-        startDestination = "auth_graph"
+        startDestination = "app_graph" // Changed from "auth_graph"
     ){
+        // ... (existing navigation code)
         // ── AUTH STACK ───────────────────────────────
         navigation(
             startDestination = AuthRoutes.OnBoarding.route,
             route = "auth_graph"
         ) {
+            // ... (keep onboarding, login, register, forgotpassword as they are)
             composable(AuthRoutes.OnBoarding.route) {
                 OnboardingScreen(
                     onFinish = {
@@ -85,10 +93,20 @@ fun RootNavGraph(
             composable(AppRoutes.Profile.route) {
                 ProfileScreen(navController)
             }
+            composable(AppRoutes.Settings.route) {
+                SettingsScreen(navController)
+            }
+            composable(AppRoutes.SoundSettings.route) {
+                SoundSettingsScreen(navController, viewModel = settingsViewModel)
+            }
+            composable(AppRoutes.NotificationSettings.route) {
+                NotificationSettingsScreen(navController)
+            }
         }
 
     }
-    // Stack switcher — reacts to auth state automatically
+    // Stack switcher — reacts to auth state automatically (Disabled for now)
+    /*
     LaunchedEffect (authState) {
         when (authState) {
             is AuthState.Authenticate -> {
@@ -104,4 +122,5 @@ fun RootNavGraph(
             is AuthState.Loading -> Unit
         }
     }
+    */
 }
